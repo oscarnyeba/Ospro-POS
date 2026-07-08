@@ -1,0 +1,68 @@
+{
+  "name": "ospro-solutions-desktop",
+  "version": "2.1.0",
+  "description": "OSPRO SOLUTIONS Desktop Application",
+  "author": "OSPRO SOLUTIONS",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^36.3.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.osprosolutions.desktop",
+    "productName": "OSPRO SOLUTIONS",
+    "copyright": "Copyright © 2026 OSPRO SOLUTIONS",
+    "asar": true,
+    "directories": {
+      "output": "../release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "splash.html",
+      "logo.png"
+    ],
+    "extraResources": [
+      {
+        "from": "../desktop-bundle",
+        "to": "app",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "OSPRO-SOLUTIONS-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OSPRO SOLUTIONS",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "include": "build/installer.nsh",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

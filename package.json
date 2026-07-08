@@ -1,0 +1,35 @@
+{
+  "name": "ospro-solutions",
+  "version": "2.1.0",
+  "private": true,
+  "description": "OSPRO SOLUTIONS Enterprise Resource Planning System",
+  "workspaces": [
+    "server",
+    "client",
+    "electron"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:desktop": "concurrently -n api,web,electron -c blue,green,magenta \"npm run dev -w server\" \"npm run dev -w client\" \"npm run dev -w electron\"",
+    "build": "npm run build -w client && npm run build -w server",
+    "db:up": "docker compose up -d",
+    "db:migrate": "npm run db:migrate -w server",
+    "db:seed": "npm run db:seed -w server",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "db:deploy": "npm run db:generate -w server && npx prisma migrate deploy --schema server/prisma/schema.prisma",
+    "db:init:local": "powershell -ExecutionPolicy Bypass -File scripts/setup-db.ps1",
+    "pack:desktop": "node scripts/prepare-desktop.mjs",
+    "installer:win": "npm run pack:desktop && npm run dist:win -w electron",
+    "dist:win": "npm run installer:win"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.25.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
+  }
+}
